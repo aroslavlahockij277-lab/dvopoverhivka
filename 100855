@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Двоповерхівка — завантажити гру на Android</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap">
+<style>
+:root{--card:#FFF6D6;--txt:#1B1B2F;--line:#1B1B2F;--acc:#FFD23F;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--card:#2A2A4A;--txt:#FFF6D6;--line:#FFF6D6}}
+*{box-sizing:border-box}
+html{background:#8E1B1B}
+body{margin:0;min-height:100vh;font-family:'Russo One',Arial,sans-serif;color:#fff;background:radial-gradient(circle at 25% 15%,#F25A47 0,#D32F2F 50%,#8E1B1B 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:26px;align-items:center}
+h1{margin:0;text-align:center;font-weight:400;font-size:clamp(36px,11vw,60px);color:#FFD23F;text-shadow:3px 3px 0 #1B1B2F,-3px 3px 0 #1B1B2F,3px -3px 0 #1B1B2F,-3px -3px 0 #1B1B2F,0 4px 0 #1B1B2F,0 -3px 0 #1B1B2F,3px 0 0 #1B1B2F,-3px 0 0 #1B1B2F;line-height:1.1}
+.pic{width:min(100%,420px);height:auto;border:5px solid #1B1B2F;border-radius:24px;background:#8AD1FF;box-shadow:0 6px 0 #1B1B2F}
+.lead{margin:0;max-width:420px;text-align:center;font:700 17px/1.4 Arial,sans-serif}
+.btn{display:inline-block;text-decoration:none;text-align:center;font-family:inherit;font-size:26px;background:var(--acc);color:#1B1B2F;border:4px solid #1B1B2F;border-radius:14px;padding:12px 40px;box-shadow:0 5px 0 #1B1B2F}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1B1B2F}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.note{margin:-10px 0 8px;font:700 13px Arial,sans-serif;opacity:.9}
+.card{width:100%;background:var(--card);color:var(--txt);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 #000;padding:16px 18px}
+.card h2{margin:0 0 8px;font-weight:400;font-size:20px;color:#E4572E}
+.card ol,.card ul{margin:0;padding-left:22px;font:700 15px/1.45 Arial,sans-serif}
+.card li{margin:5px 0}
+.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#F2A900;border:3px solid #1B1B2F;vertical-align:-1px;margin-right:6px}
+@media (prefers-reduced-motion:no-preference){.pic{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}}
+
+.garland{width:calc(100% + 36px);max-width:620px;height:auto;margin:-10px -18px -6px;overflow:visible}
+.garland path{stroke:#1B1B2F}
+.garland circle{stroke:#1B1B2F;stroke-width:3}
+.garland circle{animation:blink 1.6s ease-in-out infinite}
+.garland circle:nth-of-type(2n){animation-delay:.5s}
+.garland circle:nth-of-type(3n){animation-delay:1s}
+@keyframes blink{50%{opacity:.35}}
+.card{position:relative;margin-top:6px}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:-14px;height:16px;background:#fff;border:3px solid #1B1B2F;border-bottom:0;border-radius:14px 14px 0 0}
+.fest{width:100%;max-width:560px;height:auto;margin-top:36px}
+.sn{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,112vh)}}
+
+.baubles{position:absolute;top:0;left:0;right:0;height:0;z-index:1;pointer-events:none}
+.bl{position:absolute;top:0;width:0;height:var(--l);border-left:2px solid #1B1B2F;transform-origin:top center;animation:sw 3s ease-in-out infinite alternate}
+.bl::after{content:"";position:absolute;left:-15px;bottom:-28px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 50%);border:3px solid #1B1B2F}
+@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.st{position:absolute;width:var(--z,16px);height:var(--z,16px);background:#FFD23F;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:tw 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.drift{display:block;width:100%;height:64px;margin-top:-8px}
+main{padding-bottom:24px}
+@media (prefers-reduced-motion:reduce){.bl,.st{animation:none}}
+
+.letter{--card:#FFF6D6;--txt:#1B1B2F;--line:#1B1B2F;transform:rotate(-1deg);background-image:repeating-linear-gradient(transparent 0 27px,rgba(77,143,200,.35) 27px 28px);background-position:0 8px;padding-top:20px}
+.letter::after{content:"";position:absolute;right:18px;top:-14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A75,#C62828 60%);border:3px solid #1B1B2F}
+.letter p{margin:0;font:700 15px/28px Arial,sans-serif}
+.letter .hi{font-family:inherit;font-weight:400;font-size:20px;line-height:28px;color:#E4572E}
+.letter ol{line-height:28px}.letter li{margin:0}
+.letter .sig{text-align:right;font-family:inherit;font-weight:400;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="baubles" aria-hidden="true">
+<b class="bl" style="left:3%;--l:70px;--c:#FFD23F"></b><b class="bl" style="left:10%;--l:40px;--c:#4D8FC8;animation-delay:-1s"></b>
+<b class="bl" style="left:89%;--l:48px;--c:#2FA84F;animation-delay:-.5s"></b><b class="bl" style="left:96%;--l:76px;--c:#FFF6D6;animation-delay:-2s"></b>
+<i class="st" style="left:18%;top:110px"></i><i class="st" style="left:80%;top:150px;--z:22px;animation-delay:-1s"></i><i class="st" style="left:7%;top:300px;--z:12px;animation-delay:-.4s"></i><i class="st" style="left:92%;top:420px;--z:14px;animation-delay:-1.6s"></i><i class="st" style="left:12%;top:560px;--z:20px;animation-delay:-.8s"></i><i class="st" style="left:86%;top:640px;--z:12px"></i>
+</div>
+<main>
+<svg class="garland" viewBox="0 0 640 60" aria-hidden="true"><g><path d="M0 14Q80 60 160 14Q240 60 320 14Q400 60 480 14Q560 60 640 14" fill="none" stroke-width="4"/><circle cx="40" cy="38" r="8" fill="#E4572E"/><circle cx="120" cy="38" r="8" fill="#FFD23F"/><circle cx="200" cy="38" r="8" fill="#4D8FC8"/><circle cx="280" cy="38" r="8" fill="#2FA84F"/><circle cx="360" cy="38" r="8" fill="#E4572E"/><circle cx="440" cy="38" r="8" fill="#FFD23F"/><circle cx="520" cy="38" r="8" fill="#4D8FC8"/><circle cx="600" cy="38" r="8" fill="#2FA84F"/></g></svg>
+<h1>Двоповерхівка</h1>
+<svg class="pic" viewBox="0 0 640 640" role="img" aria-label="Двоповерхівка в шапці Діда Мороза, аптечний і хлопець у жовтій худі" stroke="#1B1B2F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB2D6"/><stop offset="1" stop-color="#E6F7FF"/></linearGradient>
+<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9BE80"/><stop offset="1" stop-color="#EE9A4F"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F5"/><stop offset="1" stop-color="#E3F6FF"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EEF8"/></linearGradient>
+<radialGradient id="sn"><stop offset="0" stop-color="#FFF2A8"/><stop offset="1" stop-color="#FFD23F"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="640" height="400" fill="url(#sk)" stroke="none"/>
+<g stroke="#FFE066" stroke-width="7"><path d="M560 20v-14M560 160v14M490 90h-14M630 90h14M510 40l-10-10M610 140l10 10M610 40l10-10M510 140l-10 10"/></g>
+<circle cx="560" cy="90" r="46" fill="url(#sn)"/>
+<g fill="#fff" stroke="none"><g transform="translate(200 55)"><circle cx="0" cy="0" r="20"/><circle cx="26" cy="-10" r="26"/><circle cx="56" cy="0" r="20"/><circle cx="28" cy="8" r="20"/></g><g transform="translate(40 120) scale(.7)"><circle cx="0" cy="0" r="20"/><circle cx="26" cy="-10" r="26"/><circle cx="56" cy="0" r="20"/><circle cx="28" cy="8" r="20"/></g><g transform="translate(400 30) scale(.6)"><circle cx="0" cy="0" r="20"/><circle cx="26" cy="-10" r="26"/><circle cx="56" cy="0" r="20"/><circle cx="28" cy="8" r="20"/></g></g>
+<rect x="0" y="372" width="640" height="268" fill="url(#gr)" stroke="none"/>
+<rect x="0" y="440" width="640" height="200" fill="#E6EEF6" stroke="none"/>
+<g stroke="#1B1B2F" stroke-opacity=".12" stroke-width="3"><path d="M0 500h640M0 560h640M0 620h640M80 440v200M200 440v200M320 440v200M440 440v200M560 440v200"/></g>
+<path d="M0 440h640" stroke-width="6"/>
+<path d="M10 150L50 80H280L320 150Z" fill="#B5533C"/>
+<rect x="30" y="140" width="270" height="240" fill="url(#wl)"/>
+<rect x="22" y="132" width="286" height="16" rx="4" fill="#8F3E2C"/><path d="M32 112L52 82H278L298 112L282 108L262 114L242 108L222 114L202 108L182 114L162 108L142 114L122 108L102 114L82 108L62 114L46 108Z" fill="#fff" stroke-width="4"/>
+<g id="w1"><rect x="48" y="166" width="64" height="54" fill="url(#gl)"/><path d="M80 166v54M48 193h64" stroke-width="4"/></g>
+<use href="#w1" x="80"/><use href="#w1" x="160"/>
+<g fill="#E4572E"><rect x="30" y="160" width="16" height="66" rx="4"/><rect x="114" y="160" width="16" height="66" rx="4"/><rect x="110" y="160" width="16" height="66" rx="4" transform="translate(80 0)"/><rect x="194" y="160" width="16" height="66" rx="4"/><rect x="190" y="160" width="16" height="66" rx="4" transform="translate(80 0)"/></g>
+<rect x="68" y="236" width="194" height="40" rx="12" fill="#FFF6D6"/>
+<text x="165" y="257" text-anchor="middle" dominant-baseline="middle" font-family="Russo One, Arial, sans-serif" font-size="25" fill="#1B1B2F" stroke="none">Двоповерхівка</text>
+<rect x="48" y="296" width="62" height="56" fill="url(#gl)"/><path d="M79 296v56M48 324h62" stroke-width="4"/>
+<rect x="218" y="296" width="62" height="56" fill="url(#gl)"/><path d="M249 296v56M218 324h62" stroke-width="4"/>
+<rect x="120" y="292" width="90" height="88" rx="6" fill="#6B4429"/><rect x="128" y="300" width="74" height="80" fill="#8A5A3C"/>
+<rect x="136" y="308" width="58" height="30" fill="#A87750" stroke-width="3"/><rect x="136" y="346" width="58" height="26" fill="#A87750" stroke-width="3"/>
+<circle cx="192" cy="338" r="5" fill="#FFD23F" stroke-width="3"/>
+<rect x="110" y="380" width="110" height="14" rx="4" fill="#B8B8C4"/>
+<rect x="356" y="196" width="250" height="184" fill="#FFF6D6"/>
+<rect x="346" y="184" width="270" height="14" rx="4" fill="#8A5A3C"/><rect x="340" y="172" width="282" height="16" rx="8" fill="#fff" stroke-width="4"/>
+<rect x="356" y="198" width="250" height="52" fill="#C8453B"/>
+<circle cx="392" cy="224" r="19" fill="#fff" stroke-width="4"/><circle cx="392" cy="226" r="9" fill="#E4572E" stroke-width="3"/>
+<text x="505" y="226" text-anchor="middle" dominant-baseline="middle" font-family="Russo One, Arial, sans-serif" font-size="25" fill="#fff" stroke="none">АПТЕЧНИЙ</text>
+<g stroke-width="4"><rect x="356" y="250" width="31" height="22" fill="#E4572E"/><rect x="387" y="250" width="31" height="22" fill="#fff"/><rect x="418" y="250" width="31" height="22" fill="#E4572E"/><rect x="449" y="250" width="31" height="22" fill="#fff"/><rect x="480" y="250" width="31" height="22" fill="#E4572E"/><rect x="511" y="250" width="31" height="22" fill="#fff"/><rect x="542" y="250" width="31" height="22" fill="#E4572E"/><rect x="573" y="250" width="33" height="22" fill="#fff"/></g>
+<rect x="376" y="292" width="70" height="60" fill="url(#gl)"/><rect x="516" y="292" width="70" height="60" fill="url(#gl)"/>
+<g stroke="none"><rect x="388" y="326" width="10" height="24" fill="#E4572E"/><rect x="402" y="320" width="12" height="30" fill="#4A90D9"/><rect x="418" y="330" width="10" height="20" fill="#FFD23F"/><rect x="530" y="326" width="10" height="24" fill="#2FA84F"/><rect x="544" y="320" width="12" height="30" fill="#E4572E"/><rect x="560" y="330" width="10" height="20" fill="#9B59B6"/></g>
+<rect x="450" y="288" width="62" height="92" rx="6" fill="#6B4429"/><rect x="456" y="294" width="50" height="86" fill="url(#gl)"/><path d="M481 294v86" stroke-width="4"/><circle cx="474" cy="342" r="4" fill="#FFD23F" stroke-width="3"/><circle cx="488" cy="342" r="4" fill="#FFD23F" stroke-width="3"/>
+<g stroke-width="4"><circle cx="40" cy="388" r="20" fill="#3FA34D"/><circle cx="76" cy="388" r="18" fill="#52B85A"/><circle cx="232" cy="388" r="20" fill="#52B85A"/><circle cx="268" cy="390" r="17" fill="#3FA34D"/><circle cx="620" cy="390" r="22" fill="#3FA34D"/></g>
+<g stroke-width="2.5"><circle cx="34" cy="380" r="4" fill="#FF8FB1"/><circle cx="82" cy="382" r="4" fill="#fff"/><circle cx="228" cy="382" r="4" fill="#FFD23F"/><circle cx="270" cy="384" r="4" fill="#FF8FB1"/></g>
+<g transform="translate(320 612) scale(1.5)">
+<ellipse cx="0" cy="3" rx="60" ry="11" fill="#1B1B2F" fill-opacity=".25" stroke="none"/>
+<rect x="-27" y="-64" width="23" height="56" rx="9" fill="#2E4A8C"/><rect x="4" y="-64" width="23" height="56" rx="9" fill="#2E4A8C"/>
+<rect x="-34" y="-16" width="32" height="18" rx="9" fill="#E4572E"/><rect x="2" y="-16" width="32" height="18" rx="9" fill="#E4572E"/>
+<rect x="-66" y="-146" width="26" height="70" rx="13" fill="#FFD23F"/>
+<circle cx="-53" cy="-72" r="11" fill="#F2C28B"/>
+<g transform="rotate(-28 52 -128)"><rect x="39" y="-190" width="26" height="70" rx="13" fill="#FFD23F"/></g>
+<circle cx="76" cy="-186" r="11" fill="#F2C28B"/>
+<circle cx="86" cy="-218" r="21" fill="#FFD23F"/><circle cx="86" cy="-218" r="11" fill="#F2A900" stroke-width="3"/>
+<rect x="-42" y="-150" width="84" height="90" rx="24" fill="#FFD23F"/>
+<path d="M-26 -118q26 14 52 0" fill="none" stroke-opacity=".0"/>
+<ellipse cx="0" cy="-148" rx="30" ry="12" fill="#E8A800"/>
+<path d="M-9 -142v22M9 -142v22" stroke="#FFF6D6" stroke-width="4"/>
+<rect x="-26" y="-108" width="52" height="26" rx="9" fill="#E4572E" stroke-width="4"/>
+<circle cx="-48" cy="-170" r="6" fill="#F2C28B" stroke-width="3"/><circle cx="48" cy="-170" r="6" fill="#F2C28B" stroke-width="3"/>
+<circle cx="0" cy="-175" r="40" fill="#F2C28B"/>
+<path d="M-41 -180A41 41 0 0 1 41 -180Z" fill="#2D6CDF"/>
+<rect x="-41" y="-188" width="82" height="9" fill="#FFD23F" stroke-width="4"/>
+<ellipse cx="0" cy="-178" rx="43" ry="8" fill="#1F4FA8" stroke-width="4" transform="translate(0 6)"/>
+<ellipse cx="-15" cy="-168" rx="9" ry="10.5" fill="#fff" stroke-width="3.5"/><ellipse cx="15" cy="-168" rx="9" ry="10.5" fill="#fff" stroke-width="3.5"/>
+<circle cx="-14" cy="-166" r="6" fill="#1B1B2F" stroke="none"/><circle cx="16" cy="-166" r="6" fill="#1B1B2F" stroke="none"/>
+<circle cx="-12" cy="-169" r="2.2" fill="#fff" stroke="none"/><circle cx="18" cy="-169" r="2.2" fill="#fff" stroke="none"/>
+<circle cx="-27" cy="-153" r="6" fill="#FF6B6B" fill-opacity=".35" stroke="none"/><circle cx="27" cy="-153" r="6" fill="#FF6B6B" fill-opacity=".35" stroke="none"/>
+<path d="M-15 -150Q0 -134 15 -150Z" fill="#fff" stroke-width="3.5"/>
+</g>
+<g stroke-width="4"><g><circle cx="86" cy="505" r="26" fill="#FFD23F"/><circle cx="86" cy="505" r="14" fill="#F2A900" stroke-width="3"/></g><g><circle cx="560" cy="540" r="26" fill="#FFD23F"/><circle cx="560" cy="540" r="14" fill="#F2A900" stroke-width="3"/></g><g><circle cx="590" cy="470" r="20" fill="#FFD23F"/><circle cx="590" cy="470" r="10" fill="#F2A900" stroke-width="3"/></g><g><circle cx="150" cy="580" r="20" fill="#FFD23F"/><circle cx="150" cy="580" r="10" fill="#F2A900" stroke-width="3"/></g></g>
+<g><circle cx="13" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="6.0s" begin="-0.0s" repeatCount="indefinite"/></circle><circle cx="42" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="7.5s" begin="-0.7s" repeatCount="indefinite"/></circle><circle cx="71" cy="-12" r="5" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="9.0s" begin="-1.4s" repeatCount="indefinite"/></circle><circle cx="100" cy="-12" r="6" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="10.5s" begin="-2.1s" repeatCount="indefinite"/></circle><circle cx="129" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="12.0s" begin="-2.8s" repeatCount="indefinite"/></circle><circle cx="158" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="6.0s" begin="-3.5s" repeatCount="indefinite"/></circle><circle cx="187" cy="-12" r="5" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="7.5s" begin="-4.2s" repeatCount="indefinite"/></circle><circle cx="216" cy="-12" r="6" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="9.0s" begin="-4.9s" repeatCount="indefinite"/></circle><circle cx="245" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="10.5s" begin="-5.6s" repeatCount="indefinite"/></circle><circle cx="274" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="12.0s" begin="-6.3s" repeatCount="indefinite"/></circle><circle cx="303" cy="-12" r="5" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="6.0s" begin="-7.0s" repeatCount="indefinite"/></circle><circle cx="332" cy="-12" r="6" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="7.5s" begin="-7.7s" repeatCount="indefinite"/></circle><circle cx="361" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="9.0s" begin="-8.4s" repeatCount="indefinite"/></circle><circle cx="390" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="10.5s" begin="-9.1s" repeatCount="indefinite"/></circle><circle cx="419" cy="-12" r="5" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="12.0s" begin="-9.8s" repeatCount="indefinite"/></circle><circle cx="448" cy="-12" r="6" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="6.0s" begin="-10.5s" repeatCount="indefinite"/></circle><circle cx="477" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="7.5s" begin="-11.2s" repeatCount="indefinite"/></circle><circle cx="506" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="9.0s" begin="-11.9s" repeatCount="indefinite"/></circle><circle cx="535" cy="-12" r="5" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="10.5s" begin="-12.6s" repeatCount="indefinite"/></circle><circle cx="564" cy="-12" r="6" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="12.0s" begin="-13.3s" repeatCount="indefinite"/></circle><circle cx="593" cy="-12" r="3" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;-14 660" dur="6.0s" begin="-14.0s" repeatCount="indefinite"/></circle><circle cx="622" cy="-12" r="4" fill="#fff" stroke="#8FB2D6" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0 0;14 660" dur="7.5s" begin="-14.7s" repeatCount="indefinite"/></circle></g><g id="hat"><path d="M92 66C100 14 170 -6 236 20C214 28 224 48 252 66Z" fill="#E4572E"/><path d="M118 40C140 24 180 18 214 24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6"/><rect x="72" y="58" width="196" height="26" rx="13" fill="#fff"/><circle cx="238" cy="20" r="17" fill="#fff"/></g></svg>
+<p class="lead">Гра для телефона на Android. Безкоштовно.</p>
+
+<a class="btn" href="https://drive.google.com/uc?export=download&id=1LbguSnroUQMDjL4zicT3myWAgdh6z7qG">Завантажити гру</a>
+<p class="note">Файл APK, працює на Android</p>
+
+<div class="card letter">
+<h2>Лист для тебе</h2>
+<p class="hi">Привіт, друже!</p>
+<p>Ось як поставити гру «Двоповерхівка» на телефон:</p>
+<ol>
+<li>Натисни велику жовту кнопку «Завантажити гру». Гра збережеться у «Завантаження». Якщо Google напише, що файл не можна перевірити на віруси, натисни «Все одно завантажити».</li>
+<li>Якщо браузер питає, чи зберігати файл, відповідай «Зберегти».</li>
+<li>Відкрий файл «Двоповерхівка_1.apk» із завантажень.</li>
+<li>Телефон скаже про «невідомі джерела». Натисни «Налаштування» і ввімкни дозвіл для цього джерела.</li>
+<li>Повернись назад і натисни «Установити».</li>
+<li>Відкрий гру. Готово!</li>
+</ol>
+<p class="sig">Гарної гри!<br>Двоповерхівка</p>
+</div>
+
+<div class="card">
+<h2><i class="coin"></i>Варто знати</h2>
+<ul>
+<li>Працює тільки на Android.</li>
+<li>Гри немає в Google Play, тому телефон покаже попередження. Для APK це нормально.</li>
+</ul>
+</div>
+<svg class="fest" viewBox="0 -30 560 154" aria-hidden="true" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(60 0)"><rect x="-8" y="88" width="16" height="16" fill="#8A5A3C"/><path d="M0 6L28 44H-28Z" fill="#3FA34D"/><path d="M0 30L36 72H-36Z" fill="#52B85A"/><path d="M0 52L44 96H-44Z" fill="#3FA34D"/><path d="M0 -18l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#FFD23F" stroke-width="3.5"/><circle cx="-8" cy="48" r="5" fill="#E4572E" stroke-width="3"/><circle cx="12" cy="68" r="5" fill="#FFD23F" stroke-width="3"/><circle cx="-18" cy="82" r="5" fill="#4D8FC8" stroke-width="3"/><circle cx="20" cy="86" r="5" fill="#E4572E" stroke-width="3"/></g><g transform="translate(130 66)"><rect width="50" height="38" fill="#4D8FC8"/><rect x="19.0" width="12" height="38" fill="#FFD23F"/><path d="M25.0 0C3.0 -22 1.0 2 25.0 0C49.0 2 47.0 -22 25.0 0Z" fill="#FFD23F" stroke-width="3"/></g><g transform="translate(190 78)"><rect width="40" height="26" fill="#9B59B6"/><rect x="14.0" width="12" height="26" fill="#FFF6D6"/><path d="M20.0 0C-2.0 -22 -4.0 2 20.0 0C44.0 2 42.0 -22 20.0 0Z" fill="#FFF6D6" stroke-width="3"/></g><g transform="translate(330 70)"><rect width="46" height="34" fill="#E4572E"/><rect x="17.0" width="12" height="34" fill="#FFF6D6"/><path d="M23.0 0C1.0 -22 -1.0 2 23.0 0C47.0 2 45.0 -22 23.0 0Z" fill="#FFF6D6" stroke-width="3"/></g><g transform="translate(388 80)"><rect width="38" height="24" fill="#2FA84F"/><rect x="13.0" width="12" height="24" fill="#FFD23F"/><path d="M19.0 0C-3.0 -22 -5.0 2 19.0 0C43.0 2 41.0 -22 19.0 0Z" fill="#FFD23F" stroke-width="3"/></g><g transform="translate(490 0)"><rect x="-8" y="88" width="16" height="16" fill="#8A5A3C"/><path d="M0 6L28 44H-28Z" fill="#3FA34D"/><path d="M0 30L36 72H-36Z" fill="#52B85A"/><path d="M0 52L44 96H-44Z" fill="#3FA34D"/><path d="M0 -18l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#FFD23F" stroke-width="3.5"/><circle cx="-8" cy="48" r="5" fill="#E4572E" stroke-width="3"/><circle cx="12" cy="68" r="5" fill="#FFD23F" stroke-width="3"/><circle cx="-18" cy="82" r="5" fill="#4D8FC8" stroke-width="3"/><circle cx="20" cy="86" r="5" fill="#E4572E" stroke-width="3"/></g><g stroke="none" fill="#fff"><rect x="0" y="104" width="560" height="14" rx="7"/></g><path d="M0 104H560" stroke-width="4"/></svg>
+</main>
+<svg class="drift" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q50 6 100 30T200 28T300 32T400 26T500 30T600 22V64H0Z" fill="#fff" stroke="#1B1B2F" stroke-width="4"/></svg>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(var i=0;i<45;i++){var d=document.createElement('i'),z=3+Math.random()*7;d.className='sn';d.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.5+Math.random()*.5)+';animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*14+'s';document.body.appendChild(d)}}
+</script>
+</body>
+</html>
