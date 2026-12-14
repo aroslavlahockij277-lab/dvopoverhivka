@@ -11,14 +11,14 @@
 *{box-sizing:border-box}
 html{background:#8E1B1B}
 body{margin:0;min-height:100vh;font-family:'Russo One',Arial,sans-serif;color:#fff;background:radial-gradient(circle at 25% 15%,#F25A47 0,#D32F2F 50%,#8E1B1B 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
-main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:20px;align-items:center}
-h1{margin:0;text-align:center;font-weight:400;font-size:clamp(36px,11vw,60px);color:#FFD23F;-webkit-text-stroke:8px #1B1B2F;paint-order:stroke fill;line-height:1.1}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:26px;align-items:center}
+h1{margin:0;text-align:center;font-weight:400;font-size:clamp(36px,11vw,60px);color:#FFD23F;text-shadow:3px 3px 0 #1B1B2F,-3px 3px 0 #1B1B2F,3px -3px 0 #1B1B2F,-3px -3px 0 #1B1B2F,0 4px 0 #1B1B2F,0 -3px 0 #1B1B2F,3px 0 0 #1B1B2F,-3px 0 0 #1B1B2F;line-height:1.1}
 .pic{width:min(100%,420px);height:auto;border:5px solid #1B1B2F;border-radius:24px;background:#8AD1FF;box-shadow:0 6px 0 #1B1B2F}
 .lead{margin:0;max-width:420px;text-align:center;font:700 17px/1.4 Arial,sans-serif}
 .btn{display:inline-block;text-decoration:none;text-align:center;font-family:inherit;font-size:26px;background:var(--acc);color:#1B1B2F;border:4px solid #1B1B2F;border-radius:14px;padding:12px 40px;box-shadow:0 5px 0 #1B1B2F}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1B1B2F}
 .btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
-.note{margin:-8px 0 0;font:700 13px Arial,sans-serif;opacity:.9}
+.note{margin:-10px 0 8px;font:700 13px Arial,sans-serif;opacity:.9}
 .card{width:100%;background:var(--card);color:var(--txt);border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 #000;padding:16px 18px}
 .card h2{margin:0 0 8px;font-weight:400;font-size:20px;color:#E4572E}
 .card ol,.card ul{margin:0;padding-left:22px;font:700 15px/1.45 Arial,sans-serif}
@@ -41,7 +41,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:clamp(36px,11vw,60px);co
 
 .baubles{position:absolute;top:0;left:0;right:0;height:0;z-index:1;pointer-events:none}
 .bl{position:absolute;top:0;width:0;height:var(--l);border-left:2px solid #1B1B2F;transform-origin:top center;animation:sw 3s ease-in-out infinite alternate}
-.bl::after{content:"";position:absolute;left:-15px;bottom:-28px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 10%,var(--c) 12%);border:3px solid #1B1B2F}
+.bl::after{content:"";position:absolute;left:-15px;bottom:-28px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 50%);border:3px solid #1B1B2F}
 @keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .st{position:absolute;width:var(--z,16px);height:var(--z,16px);background:#FFD23F;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:tw 2.2s ease-in-out infinite;pointer-events:none}
 @keyframes tw{50%{opacity:.25;transform:scale(.6)}}
@@ -50,11 +50,12 @@ main{padding-bottom:24px}
 @media (prefers-reduced-motion:reduce){.bl,.st{animation:none}}
 
 .letter{--card:#FFF6D6;--txt:#1B1B2F;--line:#1B1B2F;transform:rotate(-1deg);background-image:repeating-linear-gradient(transparent 0 27px,rgba(77,143,200,.35) 27px 28px);background-position:0 8px;padding-top:20px}
-.letter::after{content:"";position:absolute;right:18px;top:-14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A75 0 12%,#C62828 14%);border:3px solid #1B1B2F}
+.letter::after{content:"";position:absolute;right:18px;top:-14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A75,#C62828 60%);border:3px solid #1B1B2F}
 .letter p{margin:0;font:700 15px/28px Arial,sans-serif}
 .letter .hi{font-family:inherit;font-weight:400;font-size:20px;line-height:28px;color:#E4572E}
 .letter ol{line-height:28px}.letter li{margin:0}
 .letter .sig{text-align:right;font-family:inherit;font-weight:400;margin-top:8px}
+.cnt{margin:-8px 0 0;font:700 16px Arial,sans-serif;background:#FFF6D6;color:#1B1B2F;border:3px solid #1B1B2F;border-radius:12px;padding:6px 16px;box-shadow:0 3px 0 #1B1B2F}
 </style>
 </head>
 <body>
@@ -138,6 +139,7 @@ main{padding-bottom:24px}
 
 <a class="btn" href="https://drive.google.com/uc?export=download&id=1LbguSnroUQMDjL4zicT3myWAgdh6z7qG">Завантажити гру</a>
 <p class="note">Файл APK, працює на Android</p>
+<p class="cnt" id="cnt" hidden>Завантажили: <b id="n">0</b></p>
 
 <div class="card letter">
 <h2>Лист для тебе</h2>
@@ -166,6 +168,15 @@ main{padding-bottom:24px}
 <svg class="drift" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q50 6 100 30T200 28T300 32T400 26T500 30T600 22V64H0Z" fill="#fff" stroke="#1B1B2F" stroke-width="4"/></svg>
 <script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(var i=0;i<45;i++){var d=document.createElement('i'),z=3+Math.random()*7;d.className='sn';d.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.5+Math.random()*.5)+';animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*14+'s';document.body.appendChild(d)}}
+</script>
+<script>
+(function(){
+var base='https://countapi.mileshilliard.com/api/v1/',key='dvopoverhivka-android-downloads-277';
+var box=document.getElementById('cnt'),num=document.getElementById('n'),btn=document.querySelector('.btn');
+function show(v){var x=parseInt(v,10);if(isNaN(x))return;num.textContent=x;box.hidden=false}
+try{fetch(base+'get/'+key).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)show(d.value)}).catch(function(){})}catch(e){}
+btn.addEventListener('click',function(){try{fetch(base+'hit/'+key,{keepalive:true}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)show(d.value)}).catch(function(){})}catch(e){}});
+})();
 </script>
 </body>
 </html>
